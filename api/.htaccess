@@ -1,0 +1,25 @@
+# Allow only .php files to be executed; block direct access to data and config.
+<Files "proposals.json">
+    Require all denied
+</Files>
+<Files ".env">
+    Require all denied
+</Files>
+<Files ".env.example">
+    Require all denied
+</Files>
+
+# Block access to backup and log directories (Apache 2.4)
+<IfModule mod_authz_core.c>
+    RedirectMatch 403 ^/api/backups/
+    RedirectMatch 403 ^/api/logs/
+    RedirectMatch 403 ^/api/rate_limit/
+</IfModule>
+
+# Block access to shell/cron example (optional; they have no secrets)
+<Files "backup-proposals.sh">
+    Require all denied
+</Files>
+<Files "cron.example">
+    Require all denied
+</Files>

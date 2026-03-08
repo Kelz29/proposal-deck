@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment and secrets (CRITICAL: do not commit)
+.env
+.env.local
+.env.*.local
+api/.env
+
+# Data (contains PII and tokens)
+api/proposals.json
+api/rate_limit/
+api/backups/
+api/logs/
+
+# Build output
+dist/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# Composer
+composer.phar
+composer-setup.php
